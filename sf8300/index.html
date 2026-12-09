@@ -89,6 +89,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const STL_URL = './sf8300.stl';
 
@@ -217,16 +218,16 @@ function onResize(){
 async function loadSTLFromURL(url){
   try {
     if (!url) throw new Error('URL STL vacia.');
-    flash('Descargando modelo SF-8300 (9.5 MB)... aguardá', 10000);
+    flash('Descargando modelo SF-8300 (19.1 MB)... aguardá', 10000);
     const resp = await fetch(url, { cache: 'force-cache' });
     if (!resp.ok) throw new Error('fetch STL HTTP ' + resp.status + ' ' + resp.statusText);
     const buf = await resp.arrayBuffer();
     if (!buf || buf.byteLength < 100) throw new Error('STL tamaño invalido');
     statusEl.textContent = 'Parseando STL...';
     const loader = new STLLoader();
-    const geom = loader.parse(buf);
-    if (!geom || !geom.attributes?.position?.count) throw new Error('STL parse error: sin position');
-    geom.computeVertexNormals();
+    const parsedGeom = loader.parse(buf);
+    if (!parsedGeom || !parsedGeom.attributes?.position?.count) throw new Error('STL parse error: sin position');
+    const geom = toCreasedNormals(parsedGeom, Math.PI / 6);
     geom.computeBoundingBox();
     stlGeom = geom;
 
