@@ -91,7 +91,7 @@ import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-const STL_URL = './sf8300.stl?v=400k-v2';
+const STL_URL = './sf8300.stl?v=rebuilt-450k-v1';
 
 const canvas = document.getElementById('c');
 const statusEl = document.getElementById('status');
@@ -218,7 +218,7 @@ function onResize(){
 async function loadSTLFromURL(url){
   try {
     if (!url) throw new Error('URL STL vacia.');
-    flash('Descargando modelo SF-8300 (19.1 MB)... aguardá', 10000);
+    flash('Descargando modelo SF-8300 (21.5 MB)... aguardá', 10000);
     const resp = await fetch(url, { cache: 'force-cache' });
     if (!resp.ok) throw new Error('fetch STL HTTP ' + resp.status + ' ' + resp.statusText);
     const buf = await resp.arrayBuffer();
